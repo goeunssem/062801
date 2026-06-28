@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>말해봐요! 🌈</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  :root {
+    --bg: #FFF8F0;
+    --primary: #FF6B6B;
+    --primary-soft: #FFE8E8;
+    --secondary: #4ECDC4;
+    --secondary-soft: #E0F7F5;
+    --accent: #FFD93D;
+    --accent-soft: #FFF7D6;
+    --purple: #A78BFA;
+    --purple-soft: #EDE9FE;
+    --green: #6BCB77;
+    --green-soft: #E8F8EA;
+    --text: #2D2D2D;
+    --text-muted: #888;
+    --card-bg: #FFFFFF;
+    --radius: 20px;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --shadow-hover: 0 8px 30px rgba(0,0,0,0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', 'Apple SD Gothic Neo', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+    padding: 18px 24px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 16px rgba(255,107,107,0.25);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo { font-size: 1.5rem; font-weight: 900; color: #fff; letter-spacing: -0.5px; }
+  .logo span { font-size: 1.6rem; }
+  .lang-badge {
+    background: rgba(255,255,255,0.25);
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    backdrop-filter: blur(8px);
+  }
+  .lang-badge:hover { background: rgba(255,255,255,0.4); }
+
+  /* ── SCREEN ── */
+  .screen { display: none; padding: 24px 20px 100px; max-width: 480px; margin: 0 auto; }
+  .screen.active { display: block; }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb {
+    display: flex; align-items: center; gap: 6px;
+    margin-bottom: 20px;
+    font-size: 0.8rem; color: var(--text-muted);
+  }
+  .breadcrumb .bc-item { cursor: pointer; }
+  .breadcrumb .bc-item:hover { color: var(--primary); text-decoration: underline; }
+  .breadcrumb .sep { color: #ccc; }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-size: 1.4rem; font-weight: 900; margin-bottom: 6px; color: var(--text);
+  }
+  .section-sub {
+    font-size: 0.88rem; color: var(--text-muted); margin-bottom: 22px; line-height: 1.5;
+  }
+
+  /* ── LANGUAGE SCREEN ── */
+  #screen-lang .hero {
+    text-align: center;
+    padding: 32px 0 28px;
+  }
+  #screen-lang .hero-emoji { font-size: 5rem; display: block; margin-bottom: 12px; animation: bounce 2s infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  #screen-lang .hero-title { font-size: 2rem; font-weight: 900; color: var(--primary); line-height: 1.2; }
+  #screen-lang .hero-sub { font-size: 0.95rem; color: var(--text-muted); margin-top: 8px; }
+
+  .lang-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .lang-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 22px 16px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    border: 3px solid transparent;
+    transition: all 0.22s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .lang-card:hover { transform: translateY(-4px) scale(1.03); box-shadow: var(--shadow-hover); }
+  .lang-card:active { transform: scale(0.96); }
+  .lang-card .flag { font-size: 2.6rem; display: block; margin-bottom: 8px; }
+  .lang-card .lang-name { font-size: 1rem; font-weight: 800; color: var(--text); display: block; }
+  .lang-card .lang-native { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+  .lang-card:nth-child(1) { border-color: var(--primary-soft); }
+  .lang-card:nth-child(1):hover { border-color: var(--primary); }
+  .lang-card:nth-child(2) { border-color: #DCF0FF; }
+  .lang-card:nth-child(2):hover { border-color: #60B4FF; }
+  .lang-card:nth-child(3) { border-color: #FFEDD5; }
+  .lang-card:nth-child(3):hover { border-color: #FB923C; }
+  .lang-card:nth-child(4) { border-color: #FEE2E2; }
+  .lang-card:nth-child(4):hover { border-color: var(--primary); }
+  .lang-card:nth-child(5) { border-color: #D1FAE5; }
+  .lang-card:nth-child(5):hover { border-color: var(--green); }
+  .lang-card:nth-child(6) { border-color: #EDE9FE; }
+  .lang-card:nth-child(6):hover { border-color: var(--purple); }
+  .lang-card:nth-child(7) { border-color: #FEF3C7; }
+  .lang-card:nth-child(7):hover { border-color: var(--accent); }
+  .lang-card:nth-child(8) { border-color: var(--secondary-soft); }
+  .lang-card:nth-child(8):hover { border-color: var(--secondary); }
+
+  /* ── CATEGORY SCREEN ── */
+  .cat-grid { display: flex; flex-direction: column; gap: 14px; }
+  .cat-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    display: flex; align-items: center; gap: 16px;
+    border-left: 5px solid transparent;
+    transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .cat-card:hover { transform: translateX(6px); box-shadow: var(--shadow-hover); }
+  .cat-card:active { transform: scale(0.98); }
+  .cat-icon { font-size: 2.6rem; flex-shrink: 0; }
+  .cat-info .cat-title { font-size: 1.05rem; font-weight: 800; }
+  .cat-info .cat-desc { font-size: 0.8rem; color: var(--text-muted); margin-top: 3px; line-height: 1.4; }
+  .cat-arrow { margin-left: auto; font-size: 1.1rem; color: #ccc; }
+
+  .cat-card.feelings { border-color: var(--primary); background: linear-gradient(135deg, #fff 80%, var(--primary-soft)); }
+  .cat-card.help { border-color: var(--secondary); background: linear-gradient(135deg, #fff 80%, var(--secondary-soft)); }
+  .cat-card.learning { border-color: var(--purple); background: linear-gradient(135deg, #fff 80%, var(--purple-soft)); }
+  .cat-card.body { border-color: var(--green); background: linear-gradient(135deg, #fff 80%, var(--green-soft)); }
+  .cat-card.social { border-color: var(--accent); background: linear-gradient(135deg, #fff 80%, var(--accent-soft)); }
+
+  /* ── PHRASE CARDS ── */
+  .phrase-grid { display: flex; flex-direction: column; gap: 14px; }
+  .phrase-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+  }
+  .phrase-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  .phrase-card.expanded { border-color: var(--primary); }
+
+  .phrase-top {
+    display: flex; align-items: center; gap: 14px;
+    padding: 18px 16px;
+  }
+  .phrase-icon-wrap {
+    width: 64px; height: 64px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.2rem; flex-shrink: 0;
+  }
+  .phrase-text-wrap { flex: 1; }
+  .phrase-label { font-size: 1rem; font-weight: 800; line-height: 1.3; }
+  .phrase-sublabel { font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; }
+  .phrase-tap-hint { font-size: 0.7rem; color: #bbb; margin-top: 5px; }
+
+  .phrase-bottom {
+    display: none;
+    background: linear-gradient(135deg, #FFF8F5, #FFF0F0);
+    border-top: 1px solid #FFE5E5;
+    padding: 14px 16px;
+  }
+  .phrase-card.expanded .phrase-bottom { display: block; }
+
+  .korean-label {
+    font-size: 0.72rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;
+  }
+  .korean-text {
+    font-size: 1.2rem; font-weight: 900; color: var(--text); margin-bottom: 6px;
+  }
+  .korean-pronunciation {
+    font-size: 0.8rem; color: var(--text-muted); font-style: italic; margin-bottom: 12px;
+  }
+  .speak-btn {
+    background: linear-gradient(135deg, var(--primary), #FF8E53);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 7px;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .speak-btn:hover { transform: scale(1.05); box-shadow: 0 4px 14px rgba(255,107,107,0.4); }
+  .speak-btn:active { transform: scale(0.97); }
+  .speak-btn.speaking { background: linear-gradient(135deg, var(--secondary), #45B7D1); }
+
+  /* ── BACK BUTTON ── */
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--card-bg);
+    border: 2px solid #eee;
+    border-radius: 50px;
+    padding: 8px 16px;
+    font-size: 0.85rem; font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 18px;
+    transition: all 0.2s;
+    color: var(--text);
+    font-family: inherit;
+  }
+  .back-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* ── BOTTOM NAV ── */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid #eee;
+    display: flex; justify-content: space-around; align-items: center;
+    padding: 10px 0 16px;
+    z-index: 200;
+    max-width: 100vw;
+  }
+  .nav-item {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    cursor: pointer; padding: 4px 16px;
+    font-size: 0.65rem; font-weight: 700; color: var(--text-muted);
+    transition: all 0.18s;
+  }
+  .nav-item.active { color: var(--primary); }
+  .nav-item .nav-icon { font-size: 1.5rem; }
+  .nav-item:hover { color: var(--primary); transform: translateY(-2px); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: rgba(45,45,45,0.9);
+    color: #fff;
+    border-radius: 50px;
+    padding: 10px 22px;
+    font-size: 0.85rem; font-weight: 700;
+    opacity: 0; transition: all 0.3s;
+    pointer-events: none; white-space: nowrap;
+    z-index: 300;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ── CATEGORY COLOR ACCENTS ── */
+  .feelings .phrase-icon-wrap { background: var(--primary-soft); }
+  .help .phrase-icon-wrap { background: var(--secondary-soft); }
+  .learning .phrase-icon-wrap { background: var(--purple-soft); }
+  .body .phrase-icon-wrap { background: var(--green-soft); }
+  .social .phrase-icon-wrap { background: var(--accent-soft); }
+
+  /* ── ANIM ── */
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .phrase-card { animation: fadeSlideIn 0.3s ease both; }
+  .phrase-card:nth-child(1) { animation-delay: 0.05s; }
+  .phrase-card:nth-child(2) { animation-delay: 0.1s; }
+  .phrase-card:nth-child(3) { animation-delay: 0.15s; }
+  .phrase-card:nth-child(4) { animation-delay: 0.2s; }
+  .phrase-card:nth-child(5) { animation-delay: 0.25s; }
+  .phrase-card:nth-child(6) { animation-delay: 0.3s; }
+
+  /* Pulse on speak */
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(255,107,107,0.4); }
+    70% { box-shadow: 0 0 0 12px rgba(255,107,107,0); }
+    100% { box-shadow: 0 0 0 0 rgba(255,107,107,0); }
+  }
+  .speak-btn.speaking { animation: pulse-ring 1s infinite; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo"><span>🌈</span> 말해봐요!</div>
+  <div class="lang-badge" id="header-lang" onclick="goToLang()">🇰🇷 한국어</div>
+</header>
+
+<!-- SCREEN: LANGUAGE -->
+<div class="screen active" id="screen-lang">
+  <div class="hero">
+    <span class="hero-emoji">👋</span>
+    <div class="hero-title">안녕하세요!<br>Hello! Xin chào!</div>
+    <div class="hero-sub" id="lang-sub">먼저 언어를 선택해 주세요</div>
+  </div>
+  <div class="lang-grid">
+    <div class="lang-card" onclick="selectLang('ko')">
+      <span class="flag">🇰🇷</span>
+      <span class="lang-name">한국어</span>
+      <span class="lang-native">Korean</span>
+    </div>
+    <div class="lang-card" onclick="selectLang('en')">
+      <span class="flag">🇺🇸</span>
+      <span class="lang-name">English</span>
+      <span class="lang-native">영어</span>
+    </div>
+    <div class="lang-card" onclick="selectLang('vi')">
+      <span class="flag">🇻🇳</span>
+      <span class="lang-name">Tiếng Việt</span>
+      <span class="lang-native">베트남어</span>
+    </div>
+    <div class="lang-card" onclick="selectLang('th')">
+      <span class="flag">🇹🇭</span>
+      <span class="lang-name">ภาษาไทย</span>
+      <span class="lang-native">태국어</span>
+    </div>
+    <div class="lang-card" onclick="selectLang('es')">
+      <span class="flag">🇪🇸</span>
+      <span class="lang-name">Español</span>
+      <span class="lang-native">스페인어</span>
+    </div>
+    <div class="lang-card" onclick="selectLang('pt')">
+      <span class="flag">🇧🇷</span>
+      <span class="lang-name">Português</span>
+      <span class="lang-native">포르투갈어</span>
+    </div>
+    <div class="lang-card" onclick="selectLang('zh')">
+      <span class="flag">🇨🇳</span>
+      <span class="lang-name">中文</span>
+      <span class="lang-native">중국어</span>
+    </div>
+    <div class="lang-card" onclick="selectLang('ru')">
+      <span class="flag">🇷🇺</span>
+      <span class="lang-name">Русский</span>
+      <span class="lang-native">러시아어</span>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: CATEGORY -->
+<div class="screen" id="screen-cat">
+  <button class="back-btn" onclick="goTo('screen-lang')">← <span id="txt-back-lang">언어 선택</span></button>
+  <div class="section-title" id="cat-title">무엇을 말하고 싶나요?</div>
+  <div class="section-sub" id="cat-sub">아래 카테고리를 눌러보세요 👇</div>
+  <div class="cat-grid">
+    <div class="cat-card feelings" onclick="goToPhrase('feelings')">
+      <div class="cat-icon">😊</div>
+      <div class="cat-info">
+        <div class="cat-title" id="cat-feelings-title">감정 표현</div>
+        <div class="cat-desc" id="cat-feelings-desc">기쁨, 슬픔, 화남, 무서움…</div>
+      </div>
+      <div class="cat-arrow">›</div>
+    </div>
+    <div class="cat-card help" onclick="goToPhrase('help')">
+      <div class="cat-icon">🙋</div>
+      <div class="cat-info">
+        <div class="cat-title" id="cat-help-title">도움 요청</div>
+        <div class="cat-desc" id="cat-help-desc">화장실, 아플 때, 도움이 필요할 때</div>
+      </div>
+      <div class="cat-arrow">›</div>
+    </div>
+    <div class="cat-card learning" onclick="goToPhrase('learning')">
+      <div class="cat-icon">📚</div>
+      <div class="cat-info">
+        <div class="cat-title" id="cat-learning-title">학습 도움</div>
+        <div class="cat-desc" id="cat-learning-desc">천천히, 다시, 이해 안 돼요</div>
+      </div>
+      <div class="cat-arrow">›</div>
+    </div>
+    <div class="cat-card body" onclick="goToPhrase('body')">
+      <div class="cat-icon">🏥</div>
+      <div class="cat-info">
+        <div class="cat-title" id="cat-body-title">몸 상태</div>
+        <div class="cat-desc" id="cat-body-desc">머리, 배, 다쳤어요…</div>
+      </div>
+      <div class="cat-arrow">›</div>
+    </div>
+    <div class="cat-card social" onclick="goToPhrase('social')">
+      <div class="cat-icon">👫</div>
+      <div class="cat-info">
+        <div class="cat-title" id="cat-social-title">친구·생활</div>
+        <div class="cat-desc" id="cat-social-desc">같이 놀자, 고마워, 미안해</div>
+      </div>
+      <div class="cat-arrow">›</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: PHRASES -->
+<div class="screen" id="screen-phrase">
+  <button class="back-btn" onclick="goTo('screen-cat')">← <span id="txt-back-cat">카테고리</span></button>
+  <div class="section-title" id="phrase-title">감정 표현</div>
+  <div class="section-sub" id="phrase-sub">카드를 눌러 한국어 번역을 확인하고 🔊로 발음을 들어보세요!</div>
+  <div class="phrase-grid" id="phrase-grid"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <div class="nav-item active" onclick="goTo('screen-lang')">
+    <span class="nav-icon">🌍</span>
+    <span id="nav-lang">언어</span>
+  </div>
+  <div class="nav-item" onclick="goTo('screen-cat')">
+    <span class="nav-icon">🗂️</span>
+    <span id="nav-cat">카테고리</span>
+  </div>
+  <div class="nav-item" onclick="goTo('screen-phrase')">
+    <span class="nav-icon">💬</span>
+    <span id="nav-phrase">표현</span>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════
+//  DATA
+// ═══════════════════════════════════════════
+
+const LANGS = {
+  ko: { flag:'🇰🇷', name:'한국어', native:'Korean' },
+  en: { flag:'🇺🇸', name:'English', native:'영어' },
+  vi: { flag:'🇻🇳', name:'Tiếng Việt', native:'베트남어' },
+  th: { flag:'🇹🇭', name:'ภาษาไทย', native:'태국어' },
+  es: { flag:'🇪🇸', name:'Español', native:'스페인어' },
+  pt: { flag:'🇧🇷', name:'Português', native:'포르투갈어' },
+  zh: { flag:'🇨🇳', name:'中文', native:'중국어' },
+  ru: { flag:'🇷🇺', name:'Русский', native:'러시아어' },
+};
+
+const UI = {
+  ko: {
+    langSub: '먼저 언어를 선택해 주세요',
+    backLang: '언어 선택', backCat: '카테고리',
+    catTitle: '무엇을 말하고 싶나요?', catSub: '아래 카테고리를 눌러보세요 👇',
+    catFeelings: '감정 표현', catFeelingsDesc: '기쁨, 슬픔, 화남, 무서움…',
+    catHelp: '도움 요청', catHelpDesc: '화장실, 아플 때, 도움이 필요할 때',
+    catLearning: '학습 도움', catLearningDesc: '천천히, 다시, 이해 안 돼요',
+    catBody: '몸 상태', catBodyDesc: '머리, 배, 다쳤어요…',
+    catSocial: '친구·생활', catSocialDesc: '같이 놀자, 고마워, 미안해',
+    phraseSub: '카드를 눌러 한국어 번역을 확인하고 🔊로 발음을 들어보세요!',
+    tapHint: '눌러서 번역 보기', speakBtn: '🔊 한국어로 듣기',
+    speaking: '🔊 재생 중…', krLabel: '한국어',
+    navLang: '언어', navCat: '카테고리', navPhrase: '표현',
+    pronunciationLabel: '발음 참고',
+  },
+  en: {
+    langSub: 'Please select your language first',
+    backLang: 'Language', backCat: 'Categories',
+    catTitle: 'What do you want to say?', catSub: 'Tap a category below 👇',
+    catFeelings: 'Feelings', catFeelingsDesc: 'Happy, sad, angry, scared…',
+    catHelp: 'Ask for Help', catHelpDesc: 'Bathroom, sick, need help',
+    catLearning: 'Learning Help', catLearningDesc: 'Slower, again, don\'t understand',
+    catBody: 'Body & Health', catBodyDesc: 'Head, stomach, hurt…',
+    catSocial: 'Friends & Life', catSocialDesc: 'Let\'s play, thank you, sorry',
+    phraseSub: 'Tap a card to see the Korean translation, then 🔊 to hear it!',
+    tapHint: 'Tap to see translation', speakBtn: '🔊 Hear in Korean',
+    speaking: '🔊 Playing…', krLabel: 'Korean',
+    navLang: 'Language', navCat: 'Categories', navPhrase: 'Phrases',
+    pronunciationLabel: 'Pronunciation',
+  },
+  vi: {
+    langSub: 'Vui lòng chọn ngôn ngữ của bạn',
+    backLang: 'Ngôn ngữ', backCat: 'Danh mục',
+    catTitle: 'Bạn muốn nói gì?', catSub: 'Chạm vào danh mục bên dưới 👇',
+    catFeelings: 'Cảm xúc', catFeelingsDesc: 'Vui, buồn, tức giận, sợ hãi…',
+    catHelp: 'Nhờ giúp đỡ', catHelpDesc: 'Nhà vệ sinh, ốm, cần giúp đỡ',
+    catLearning: 'Hỗ trợ học tập', catLearningDesc: 'Chậm hơn, lại, không hiểu',
+    catBody: 'Sức khỏe', catBodyDesc: 'Đầu, bụng, bị thương…',
+    catSocial: 'Bạn bè & Sinh hoạt', catSocialDesc: 'Cùng chơi, cảm ơn, xin lỗi',
+    phraseSub: 'Chạm vào thẻ để xem bản dịch tiếng Hàn, nhấn 🔊 để nghe!',
+    tapHint: 'Chạm để xem bản dịch', speakBtn: '🔊 Nghe tiếng Hàn',
+    speaking: '🔊 Đang phát…', krLabel: 'Tiếng Hàn',
+    navLang: 'Ngôn ngữ', navCat: 'Danh mục', navPhrase: 'Cụm từ',
+    pronunciationLabel: 'Phát âm',
+  },
+  th: {
+    langSub: 'กรุณาเลือกภาษาของคุณก่อน',
+    backLang: 'ภาษา', backCat: 'หมวดหมู่',
+    catTitle: 'คุณอยากพูดอะไร?', catSub: 'แตะที่หมวดหมู่ด้านล่าง 👇',
+    catFeelings: 'ความรู้สึก', catFeelingsDesc: 'มีความสุข เศร้า โกรธ กลัว…',
+    catHelp: 'ขอความช่วยเหลือ', catHelpDesc: 'ห้องน้ำ ป่วย ต้องการความช่วยเหลือ',
+    catLearning: 'ช่วยเรียน', catLearningDesc: 'ช้าลง อีกครั้ง ไม่เข้าใจ',
+    catBody: 'สุขภาพ', catBodyDesc: 'หัว ท้อง เจ็บ…',
+    catSocial: 'เพื่อน & ชีวิต', catSocialDesc: 'เล่นด้วยกัน ขอบคุณ ขอโทษ',
+    phraseSub: 'แตะการ์ดเพื่อดูคำแปลภาษาเกาหลี แล้วกด 🔊 เพื่อฟัง!',
+    tapHint: 'แตะเพื่อดูคำแปล', speakBtn: '🔊 ฟังภาษาเกาหลี',
+    speaking: '🔊 กำลังเล่น…', krLabel: 'ภาษาเกาหลี',
+    navLang: 'ภาษา', navCat: 'หมวดหมู่', navPhrase: 'ประโยค',
+    pronunciationLabel: 'การออกเสียง',
+  },
+  es: {
+    langSub: 'Por favor, selecciona tu idioma',
+    backLang: 'Idioma', backCat: 'Categorías',
+    catTitle: '¿Qué quieres decir?', catSub: 'Toca una categoría abajo 👇',
+    catFeelings: 'Sentimientos', catFeelingsDesc: 'Feliz, triste, enojado, asustado…',
+    catHelp: 'Pedir Ayuda', catHelpDesc: 'Baño, enfermo, necesito ayuda',
+    catLearning: 'Ayuda Escolar', catLearningDesc: 'Más lento, otra vez, no entiendo',
+    catBody: 'Salud', catBodyDesc: 'Cabeza, estómago, me lastimé…',
+    catSocial: 'Amigos & Vida', catSocialDesc: 'Juguemos, gracias, lo siento',
+    phraseSub: '¡Toca una tarjeta para ver la traducción al coreano y presiona 🔊 para escucharla!',
+    tapHint: 'Toca para ver la traducción', speakBtn: '🔊 Escuchar en coreano',
+    speaking: '🔊 Reproduciendo…', krLabel: 'Coreano',
+    navLang: 'Idioma', navCat: 'Categorías', navPhrase: 'Frases',
+    pronunciationLabel: 'Pronunciación',
+  },
+  pt: {
+    langSub: 'Por favor, selecione seu idioma',
+    backLang: 'Idioma', backCat: 'Categorias',
+    catTitle: 'O que você quer dizer?', catSub: 'Toque em uma categoria abaixo 👇',
+    catFeelings: 'Sentimentos', catFeelingsDesc: 'Feliz, triste, com raiva, com medo…',
+    catHelp: 'Pedir Ajuda', catHelpDesc: 'Banheiro, doente, preciso de ajuda',
+    catLearning: 'Ajuda Escolar', catLearningDesc: 'Mais devagar, de novo, não entendi',
+    catBody: 'Saúde', catBodyDesc: 'Cabeça, barriga, me machuquei…',
+    catSocial: 'Amigos & Vida', catSocialDesc: 'Vamos brincar, obrigado, desculpa',
+    phraseSub: 'Toque num cartão para ver a tradução em coreano e pressione 🔊 para ouvir!',
+    tapHint: 'Toque para ver a tradução', speakBtn: '🔊 Ouvir em coreano',
+    speaking: '🔊 Reproduzindo…', krLabel: 'Coreano',
+    navLang: 'Idioma', navCat: 'Categorias', navPhrase: 'Frases',
+    pronunciationLabel: 'Pronúncia',
+  },
+  zh: {
+    langSub: '请先选择您的语言',
+    backLang: '语言', backCat: '分类',
+    catTitle: '你想说什么？', catSub: '点击下面的分类 👇',
+    catFeelings: '情感表达', catFeelingsDesc: '开心、难过、生气、害怕…',
+    catHelp: '请求帮助', catHelpDesc: '卫生间、生病、需要帮助',
+    catLearning: '学习帮助', catLearningDesc: '慢一点、再说一遍、不明白',
+    catBody: '身体状况', catBodyDesc: '头疼、肚子疼、受伤了…',
+    catSocial: '朋友·生活', catSocialDesc: '一起玩、谢谢、对不起',
+    phraseSub: '点击卡片查看韩语翻译，然后按🔊收听发音！',
+    tapHint: '点击查看翻译', speakBtn: '🔊 听韩语发音',
+    speaking: '🔊 播放中…', krLabel: '韩语',
+    navLang: '语言', navCat: '分类', navPhrase: '表达',
+    pronunciationLabel: '发音参考',
+  },
+  ru: {
+    langSub: 'Пожалуйста, выберите ваш язык',
+    backLang: 'Язык', backCat: 'Категории',
+    catTitle: 'Что вы хотите сказать?', catSub: 'Нажмите на категорию ниже 👇',
+    catFeelings: 'Чувства', catFeelingsDesc: 'Радость, грусть, злость, страх…',
+    catHelp: 'Попросить помощи', catHelpDesc: 'Туалет, болен, нужна помощь',
+    catLearning: 'Учебная помощь', catLearningDesc: 'Медленнее, ещё раз, не понимаю',
+    catBody: 'Здоровье', catBodyDesc: 'Голова, живот, я ушибся…',
+    catSocial: 'Друзья и жизнь', catSocialDesc: 'Поиграем, спасибо, извини',
+    phraseSub: 'Нажмите карточку для перевода на корейский, затем 🔊 чтобы прослушать!',
+    tapHint: 'Нажмите для перевода', speakBtn: '🔊 Слушать по-корейски',
+    speaking: '🔊 Воспроизведение…', krLabel: 'Корейский',
+    navLang: 'Язык', navCat: 'Категории', navPhrase: 'Фразы',
+    pronunciationLabel: 'Произношение',
+  },
+};
+
+// Phrase data: { icon, bgColor, label:{lang}, korean, pronunciation }
+const PHRASES = {
+  feelings: [
+    { icon:'😊', label:{ko:'기뻐요!',en:'I am happy!',vi:'Tôi vui!',th:'ฉันมีความสุข!',es:'¡Estoy feliz!',pt:'Estou feliz!',zh:'我很开心！',ru:'Я счастлив!'}, korean:'기뻐요!', pron:'gi-ppeo-yo' },
+    { icon:'😢', label:{ko:'슬퍼요',en:'I am sad',vi:'Tôi buồn',th:'ฉันเศร้า',es:'Estoy triste',pt:'Estou triste',zh:'我很难过',ru:'Мне грустно'}, korean:'슬퍼요', pron:'seul-ppeo-yo' },
+    { icon:'😡', label:{ko:'화가 났어요',en:'I am angry',vi:'Tôi tức giận',th:'ฉันโกรธ',es:'Estoy enojado/a',pt:'Estou com raiva',zh:'我很生气',ru:'Я сердит'}, korean:'화가 났어요', pron:'hwa-ga na-sseo-yo' },
+    { icon:'😨', label:{ko:'무서워요',en:'I am scared',vi:'Tôi sợ',th:'ฉันกลัว',es:'Tengo miedo',pt:'Estou com medo',zh:'我很害怕',ru:'Мне страшно'}, korean:'무서워요', pron:'mu-seo-wo-yo' },
+    { icon:'😔', label:{ko:'외로워요',en:'I feel lonely',vi:'Tôi cô đơn',th:'ฉันเหงา',es:'Me siento solo/a',pt:'Estou me sentindo sozinho/a',zh:'我很孤独',ru:'Мне одиноко'}, korean:'외로워요', pron:'oe-ro-wo-yo' },
+    { icon:'🥱', label:{ko:'피곤해요',en:'I am tired',vi:'Tôi mệt',th:'ฉันเหนื่อย',es:'Estoy cansado/a',pt:'Estou cansado/a',zh:'我很累',ru:'Я устал'}, korean:'피곤해요', pron:'pi-gon-hae-yo' },
+  ],
+  help: [
+    { icon:'🚽', label:{ko:'화장실에 가고 싶어요',en:'I need to use the bathroom',vi:'Tôi muốn đi vệ sinh',th:'ฉันอยากไปห้องน้ำ',es:'Quiero ir al baño',pt:'Quero ir ao banheiro',zh:'我想去洗手间',ru:'Мне нужно в туалет'}, korean:'화장실에 가고 싶어요', pron:'hwa-jang-si-re ga-go si-peo-yo' },
+    { icon:'🆘', label:{ko:'도와주세요!',en:'Please help me!',vi:'Hãy giúp tôi!',th:'ช่วยด้วย!',es:'¡Ayúdame, por favor!',pt:'Por favor, me ajude!',zh:'请帮帮我！',ru:'Помогите, пожалуйста!'}, korean:'도와주세요!', pron:'do-wa-ju-se-yo' },
+    { icon:'🍽️', label:{ko:'배고파요',en:'I am hungry',vi:'Tôi đói',th:'ฉันหิว',es:'Tengo hambre',pt:'Estou com fome',zh:'我饿了',ru:'Я голоден'}, korean:'배고파요', pron:'bae-go-pa-yo' },
+    { icon:'💧', label:{ko:'목이 말라요',en:'I am thirsty',vi:'Tôi khát nước',th:'ฉันกระหายน้ำ',es:'Tengo sed',pt:'Estou com sede',zh:'我渴了',ru:'Я хочу пить'}, korean:'목이 말라요', pron:'mo-gi mal-la-yo' },
+    { icon:'🔍', label:{ko:'잃어버렸어요',en:'I lost something',vi:'Tôi bị mất đồ',th:'ฉันทำของหาย',es:'Perdí algo',pt:'Perdi algo',zh:'我丢了东西',ru:'Я потерял что-то'}, korean:'잃어버렸어요', pron:'i-reo-beo-ryeo-sseo-yo' },
+    { icon:'🏠', label:{ko:'집에 가고 싶어요',en:'I want to go home',vi:'Tôi muốn về nhà',th:'ฉันอยากกลับบ้าน',es:'Quiero ir a casa',pt:'Quero ir para casa',zh:'我想回家',ru:'Я хочу домой'}, korean:'집에 가고 싶어요', pron:'ji-be ga-go si-peo-yo' },
+  ],
+  learning: [
+    { icon:'🐢', label:{ko:'천천히 말해주세요',en:'Please speak slowly',vi:'Hãy nói chậm thôi',th:'กรุณาพูดช้าๆ',es:'Habla despacio, por favor',pt:'Fale devagar, por favor',zh:'请说慢一点',ru:'Говорите медленнее, пожалуйста'}, korean:'천천히 말해주세요', pron:'cheon-cheon-hi mal-hae-ju-se-yo' },
+    { icon:'🔄', label:{ko:'다시 설명해 주세요',en:'Please explain again',vi:'Hãy giải thích lại',th:'กรุณาอธิบายอีกครั้ง',es:'Explique de nuevo, por favor',pt:'Explique de novo, por favor',zh:'请再解释一遍',ru:'Объясните ещё раз'}, korean:'다시 설명해 주세요', pron:'da-si seol-myeong-hae ju-se-yo' },
+    { icon:'❓', label:{ko:'이해가 안 돼요',en:'I don\'t understand',vi:'Tôi không hiểu',th:'ฉันไม่เข้าใจ',es:'No entiendo',pt:'Não entendo',zh:'我不明白',ru:'Я не понимаю'}, korean:'이해가 안 돼요', pron:'i-hae-ga an dwae-yo' },
+    { icon:'✏️', label:{ko:'써 주세요',en:'Please write it down',vi:'Hãy viết ra giúp tôi',th:'กรุณาเขียนลงมาให้หน่อย',es:'Por favor, escríbalo',pt:'Por favor, escreva',zh:'请写下来',ru:'Пожалуйста, напишите это'}, korean:'써 주세요', pron:'sseo ju-se-yo' },
+    { icon:'🖐️', label:{ko:'잠깐만요',en:'Just a moment',vi:'Cho tôi một chút',th:'รอสักครู่',es:'Un momento, por favor',pt:'Um momento',zh:'请稍等',ru:'Одну минуту'}, korean:'잠깐만요', pron:'jam-kkan-man-yo' },
+    { icon:'📖', label:{ko:'다시 읽어주세요',en:'Please read it again',vi:'Hãy đọc lại',th:'กรุณาอ่านอีกครั้ง',es:'Léalo de nuevo, por favor',pt:'Leia de novo, por favor',zh:'请再读一遍',ru:'Прочитайте ещё раз'}, korean:'다시 읽어주세요', pron:'da-si il-geo-ju-se-yo' },
+  ],
+  body: [
+    { icon:'🤕', label:{ko:'아파요',en:'I am in pain / I feel sick',vi:'Tôi bị đau / Tôi bệnh',th:'ฉันเจ็บ / ฉันป่วย',es:'Me duele / Estoy enfermo/a',pt:'Estou com dor / Estou doente',zh:'我很痛 / 我生病了',ru:'Мне больно / Я болен'}, korean:'아파요', pron:'a-pa-yo' },
+    { icon:'🤯', label:{ko:'머리가 아파요',en:'My head hurts',vi:'Tôi bị đau đầu',th:'ฉันปวดหัว',es:'Me duele la cabeza',pt:'Minha cabeça dói',zh:'我头痛',ru:'У меня болит голова'}, korean:'머리가 아파요', pron:'meo-ri-ga a-pa-yo' },
+    { icon:'🤢', label:{ko:'배가 아파요',en:'My stomach hurts',vi:'Tôi đau bụng',th:'ฉันปวดท้อง',es:'Me duele el estómago',pt:'Minha barriga dói',zh:'我肚子痛',ru:'У меня болит живот'}, korean:'배가 아파요', pron:'bae-ga a-pa-yo' },
+    { icon:'🤒', label:{ko:'열이 나요',en:'I have a fever',vi:'Tôi bị sốt',th:'ฉันมีไข้',es:'Tengo fiebre',pt:'Estou com febre',zh:'我发烧了',ru:'У меня температура'}, korean:'열이 나요', pron:'yeo-ri na-yo' },
+    { icon:'🩹', label:{ko:'다쳤어요',en:'I got hurt / injured',vi:'Tôi bị thương',th:'ฉันได้รับบาดเจ็บ',es:'Me lastimé',pt:'Me machuquei',zh:'我受伤了',ru:'Я ушибся'}, korean:'다쳤어요', pron:'da-chyeo-sseo-yo' },
+    { icon:'🥺', label:{ko:'눈물이 나요',en:'I am crying / about to cry',vi:'Tôi đang khóc',th:'ฉันกำลังร้องไห้',es:'Estoy llorando',pt:'Estou chorando',zh:'我在哭',ru:'Я плачу'}, korean:'눈물이 나요', pron:'nun-mu-ri na-yo' },
+  ],
+  social: [
+    { icon:'🙏', label:{ko:'감사합니다',en:'Thank you',vi:'Cảm ơn bạn',th:'ขอบคุณ',es:'Gracias',pt:'Obrigado/a',zh:'谢谢',ru:'Спасибо'}, korean:'감사합니다', pron:'gam-sa-ham-ni-da' },
+    { icon:'😅', label:{ko:'미안해요',en:'I am sorry',vi:'Xin lỗi',th:'ขอโทษ',es:'Lo siento',pt:'Desculpe',zh:'对不起',ru:'Извините'}, korean:'미안해요', pron:'mi-an-hae-yo' },
+    { icon:'🤝', label:{ko:'같이 놀아요',en:'Let\'s play together',vi:'Cùng chơi nhé',th:'เล่นด้วยกันนะ',es:'Juguemos juntos',pt:'Vamos brincar juntos',zh:'我们一起玩吧',ru:'Давайте играть вместе'}, korean:'같이 놀아요', pron:'ga-chi no-ra-yo' },
+    { icon:'👋', label:{ko:'안녕하세요',en:'Hello / Hi',vi:'Xin chào',th:'สวัสดี',es:'Hola',pt:'Olá',zh:'你好',ru:'Здравствуйте'}, korean:'안녕하세요', pron:'an-nyeong-ha-se-yo' },
+    { icon:'😄', label:{ko:'괜찮아요',en:'I am fine / It\'s okay',vi:'Tôi ổn / Không sao',th:'ฉันโอเค / ไม่เป็นไร',es:'Estoy bien / Está bien',pt:'Estou bem / Tudo bem',zh:'我没事 / 没关系',ru:'Всё хорошо'}, korean:'괜찮아요', pron:'gwaen-chan-a-yo' },
+    { icon:'🌟', label:{ko:'잘 했어요!',en:'Well done! / Good job!',vi:'Làm tốt lắm!',th:'เก่งมาก!',es:'¡Bien hecho!',pt:'Muito bem!',zh:'做得好！',ru:'Молодец!'}, korean:'잘 했어요!', pron:'jal hae-sseo-yo' },
+  ],
+};
+
+const CAT_META = {
+  feelings: { title:{ko:'감정 표현',en:'Feelings',vi:'Cảm xúc',th:'ความรู้สึก',es:'Sentimientos',pt:'Sentimentos',zh:'情感表达',ru:'Чувства'} },
+  help:     { title:{ko:'도움 요청',en:'Ask for Help',vi:'Nhờ giúp đỡ',th:'ขอความช่วยเหลือ',es:'Pedir Ayuda',pt:'Pedir Ajuda',zh:'请求帮助',ru:'Попросить помощи'} },
+  learning: { title:{ko:'학습 도움',en:'Learning Help',vi:'Hỗ trợ học tập',th:'ช่วยเรียน',es:'Ayuda Escolar',pt:'Ajuda Escolar',zh:'学习帮助',ru:'Учебная помощь'} },
+  body:     { title:{ko:'몸 상태',en:'Body & Health',vi:'Sức khỏe',th:'สุขภาพ',es:'Salud',pt:'Saúde',zh:'身体状况',ru:'Здоровье'} },
+  social:   { title:{ko:'친구·생활',en:'Friends & Life',vi:'Bạn bè & Sinh hoạt',th:'เพื่อน & ชีวิต',es:'Amigos & Vida',pt:'Amigos & Vida',zh:'朋友·生活',ru:'Друзья и жизнь'} },
+};
+
+// ═══════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════
+let currentLang = 'ko';
+let currentCat = 'feelings';
+let currentSpeech = null;
+
+// ═══════════════════════════════════════════
+//  NAV
+// ═══════════════════════════════════════════
+function goTo(screenId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+  // update bottom nav
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const map = {'screen-lang':0,'screen-cat':1,'screen-phrase':2};
+  if (map[screenId] !== undefined) document.querySelectorAll('.nav-item')[map[screenId]].classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function goToLang() { goTo('screen-lang'); }
+
+function selectLang(lang) {
+  currentLang = lang;
+  updateUI();
+  goTo('screen-cat');
+}
+
+function goToPhrase(cat) {
+  currentCat = cat;
+  buildPhraseGrid(cat);
+  document.getElementById('phrase-title').textContent = CAT_META[cat].title[currentLang] || CAT_META[cat].title.ko;
+  document.getElementById('phrase-sub').textContent = UI[currentLang].phraseSub;
+  goTo('screen-phrase');
+}
+
+// ═══════════════════════════════════════════
+//  UI UPDATE
+// ═══════════════════════════════════════════
+function updateUI() {
+  const u = UI[currentLang];
+  const l = LANGS[currentLang];
+  document.getElementById('header-lang').textContent = l.flag + ' ' + l.name;
+  document.getElementById('lang-sub').textContent = u.langSub;
+  document.getElementById('txt-back-lang').textContent = u.backLang;
+  document.getElementById('txt-back-cat').textContent = u.backCat;
+  document.getElementById('cat-title').textContent = u.catTitle;
+  document.getElementById('cat-sub').textContent = u.catSub;
+  document.getElementById('cat-feelings-title').textContent = u.catFeelings;
+  document.getElementById('cat-feelings-desc').textContent = u.catFeelingsDesc;
+  document.getElementById('cat-help-title').textContent = u.catHelp;
+  document.getElementById('cat-help-desc').textContent = u.catHelpDesc;
+  document.getElementById('cat-learning-title').textContent = u.catLearning;
+  document.getElementById('cat-learning-desc').textContent = u.catLearningDesc;
+  document.getElementById('cat-body-title').textContent = u.catBody;
+  document.getElementById('cat-body-desc').textContent = u.catBodyDesc;
+  document.getElementById('cat-social-title').textContent = u.catSocial;
+  document.getElementById('cat-social-desc').textContent = u.catSocialDesc;
+  document.getElementById('nav-lang').textContent = u.navLang;
+  document.getElementById('nav-cat').textContent = u.navCat;
+  document.getElementById('nav-phrase').textContent = u.navPhrase;
+}
+
+// ═══════════════════════════════════════════
+//  PHRASE GRID
+// ═══════════════════════════════════════════
+function buildPhraseGrid(cat) {
+  const grid = document.getElementById('phrase-grid');
+  grid.innerHTML = '';
+  const phrases = PHRASES[cat];
+  const u = UI[currentLang];
+
+  phrases.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'phrase-card ' + cat;
+    card.innerHTML = `
+      <div class="phrase-top" onclick="togglePhrase(this.parentElement)">
+        <div class="phrase-icon-wrap">${p.icon}</div>
+        <div class="phrase-text-wrap">
+          <div class="phrase-label">${p.label[currentLang] || p.label.ko}</div>
+          <div class="phrase-tap-hint">${u.tapHint} →</div>
+        </div>
+      </div>
+      <div class="phrase-bottom">
+        <div class="korean-label">🇰🇷 ${u.krLabel}</div>
+        <div class="korean-text">${p.korean}</div>
+        <div class="korean-pronunciation">📢 ${u.pronunciationLabel}: [${p.pron}]</div>
+        <button class="speak-btn" onclick="speakKorean(event, '${p.korean}', this)">
+          ${u.speakBtn}
+        </button>
+      </div>
+    `;
+    card.style.animationDelay = (i * 0.05) + 's';
+    grid.appendChild(card);
+  });
+}
+
+function togglePhrase(card) {
+  const wasExpanded = card.classList.contains('expanded');
+  // close all
+  document.querySelectorAll('.phrase-card.expanded').forEach(c => c.classList.remove('expanded'));
+  if (!wasExpanded) card.classList.add('expanded');
+}
+
+// ═══════════════════════════════════════════
+//  TTS
+// ═══════════════════════════════════════════
+function speakKorean(e, text, btn) {
+  e.stopPropagation();
+  if (currentSpeech) { window.speechSynthesis.cancel(); currentSpeech = null; }
+
+  if (!('speechSynthesis' in window)) {
+    showToast('🔇 이 브라우저는 음성 지원이 안돼요');
+    return;
+  }
+
+  const u = UI[currentLang];
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.lang = 'ko-KR';
+  utt.rate = 0.85;
+  utt.pitch = 1.05;
+
+  const allBtns = document.querySelectorAll('.speak-btn');
+  allBtns.forEach(b => { b.classList.remove('speaking'); b.textContent = u.speakBtn; });
+
+  btn.classList.add('speaking');
+  btn.textContent = u.speaking;
+
+  utt.onend = () => {
+    btn.classList.remove('speaking');
+    btn.textContent = u.speakBtn;
+    currentSpeech = null;
+  };
+  utt.onerror = () => {
+    btn.classList.remove('speaking');
+    btn.textContent = u.speakBtn;
+    currentSpeech = null;
+    showToast('🔇 음성 재생 실패');
+  };
+
+  currentSpeech = utt;
+  window.speechSynthesis.speak(utt);
+}
+
+// ═══════════════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════════════
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ═══════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════
+updateUI();
+</script>
+</body>
+</html>
